@@ -20,6 +20,7 @@ import squadGoldenHour from './assets/photos/squad-golden-hour.webp'
 import squadMintSky from './assets/photos/squad-mint-sky.webp'
 import pitchsideRest from './assets/photos/pitchside-rest.webp'
 import trainingStretch from './assets/photos/training-stretch.webp'
+import galaxyFriendlyPoster from './assets/photos/saturday-fc-vs-galaxy-team.jpg'
 
 export const club = {
   name: 'Saturday FC',
@@ -91,9 +92,16 @@ export const lineup = {
   ],
 }
 
-// Set to null when the next fixture isn't confirmed yet, e.g.
-// { date: '2026-10-11', time: '07:00', opponent: 'Opponent FC', venue: club.ground }
-export const nextMatch = null
+// Set to null when the next fixture isn't confirmed yet.
+export const nextMatch = {
+  opponent: 'Galaxy Team',
+  type: 'Friendly',
+  date: '2026-12-13',
+  time: '7:00–9:00 AM',
+  venue: 'Kyaik Ka San',
+  description: 'We’re looking forward to welcoming Galaxy Team to Kyaik Ka San for a Sunday morning kickabout.',
+  poster: galaxyFriendlyPoster,
+}
 
 export const lastResult = {
   date: '2026-10-04',

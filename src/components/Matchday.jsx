@@ -30,15 +30,26 @@ export default function Matchday() {
 
           <div className="match-cards">
             <article className="match-card match-next">
-              <p className="match-label">Next match</p>
+              <p className="match-label">Next match{nextMatch?.type && ` · ${nextMatch.type}`}</p>
               {nextMatch ? (
                 <>
                   <p className="match-vs">
-                    {club.shortName} <span>vs</span> {nextMatch.opponent}
+                    {club.name} <span>vs</span> {nextMatch.opponent}
                   </p>
                   <p className="match-meta">
-                    {formatDate(nextMatch.date)} · {nextMatch.time} · {nextMatch.venue}
+                    {formatDate(nextMatch.date, { weekday: 'long', month: 'long', year: 'numeric' })} · {nextMatch.time} · {nextMatch.venue}
                   </p>
+                  {nextMatch.description && <p className="match-headline">{nextMatch.description}</p>}
+                  {nextMatch.poster && (
+                    <img
+                      className="match-poster"
+                      src={nextMatch.poster}
+                      alt={`Match poster for ${club.name} vs ${nextMatch.opponent}`}
+                      width="1254"
+                      height="1254"
+                      loading="lazy"
+                    />
+                  )}
                 </>
               ) : (
                 <>
