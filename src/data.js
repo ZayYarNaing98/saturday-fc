@@ -20,7 +20,6 @@ import squadGoldenHour from './assets/photos/squad-golden-hour.webp'
 import squadMintSky from './assets/photos/squad-mint-sky.webp'
 import pitchsideRest from './assets/photos/pitchside-rest.webp'
 import trainingStretch from './assets/photos/training-stretch.webp'
-import galaxyFriendlyPoster from './assets/photos/saturday-fc-vs-galaxy-team.jpg'
 
 export const club = {
   name: 'Saturday FC',
@@ -93,24 +92,27 @@ export const lineup = {
 }
 
 // Set to null when the next fixture isn't confirmed yet.
-export const nextMatch = {
-  opponent: 'Galaxy Team',
-  type: 'Friendly',
-  date: '2026-12-13',
-  time: '7:00–9:00 AM',
-  venue: 'Kyaik Ka San',
-  description: 'We’re looking forward to welcoming Galaxy Team to Kyaik Ka San for a Sunday morning kickabout.',
-  poster: galaxyFriendlyPoster,
-}
+export const nextMatch = null
 
-export const lastResult = {
-  date: '2026-10-04',
-  opponent: 'MONREC FC',
-  us: 3,
-  them: 2,
-  headline: 'Never write us off — 2–0 down, three goals in the last ten minutes.',
-  scorers: ['Ko KMO (chip)', 'Ko CM (40-yard rocket)', 'YaYa (90+)'],
-}
+// Add new results at the top.
+export const matchResults = [
+  {
+    date: '2026-12-13',
+    opponent: 'Galaxy Team',
+    us: 2,
+    them: 1,
+    headline: 'The Dragons took the win in a Sunday morning friendly at Kyaik Ka San.',
+    scorers: ['Do Lay', 'Kyaw Thura'],
+  },
+  {
+    date: '2026-10-04',
+    opponent: 'MONREC FC',
+    us: 3,
+    them: 2,
+    headline: 'Never write us off — 2–0 down, three goals in the last ten minutes.',
+    scorers: ['Ko KMO (chip)', 'Ko CM (40-yard rocket)', 'YaYa (90+)'],
+  },
+]
 
 export const kitInfo = {
   title: 'Red till the end',

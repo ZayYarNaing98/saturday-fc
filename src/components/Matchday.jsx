@@ -1,11 +1,34 @@
 import crest from '../assets/crest.webp'
-import { club, lastResult, lineup, nextMatch } from '../data.js'
+import { club, lineup, matchResults, nextMatch } from '../data.js'
 import { formatDate } from '../utils.js'
 
-export default function Matchday() {
-  const won = lastResult.us > lastResult.them
-  const drew = lastResult.us === lastResult.them
+function ResultCard({ result, label }) {
+  const won = result.us > result.them
+  const drew = result.us === result.them
 
+  return (
+    <article className="match-card">
+      <p className="match-label">{label} · {formatDate(result.date)}</p>
+      <p className="match-score">
+        <span>{result.us}</span>
+        <small>–</small>
+        <span>{result.them}</span>
+      </p>
+      <p className="match-meta">
+        vs {result.opponent}
+        <b className={`badge ${won ? 'win' : drew ? 'draw' : 'loss'}`}>
+          {won ? 'Win' : drew ? 'Draw' : 'Loss'}
+        </b>
+      </p>
+      {result.headline && <p className="match-headline">{result.headline}</p>}
+      {result.scorers?.length > 0 && (
+        <p className="match-scorers">⚽ {result.scorers.join(' · ')}</p>
+      )}
+    </article>
+  )
+}
+
+export default function Matchday() {
   return (
     <section id="matchday" className="section matchday">
       <div className="wrap">
@@ -58,24 +81,13 @@ export default function Matchday() {
                 </>
               )}
             </article>
-            <article className="match-card">
-              <p className="match-label">Last result · {formatDate(lastResult.date)}</p>
-              <p className="match-score">
-                <span>{lastResult.us}</span>
-                <small>–</small>
-                <span>{lastResult.them}</span>
-              </p>
-              <p className="match-meta">
-                vs {lastResult.opponent}
-                <b className={`badge ${won ? 'win' : drew ? 'draw' : 'loss'}`}>
-                  {won ? 'Win' : drew ? 'Draw' : 'Loss'}
-                </b>
-              </p>
-              {lastResult.headline && <p className="match-headline">{lastResult.headline}</p>}
-              {lastResult.scorers?.length > 0 && (
-                <p className="match-scorers">⚽ {lastResult.scorers.join(' · ')}</p>
-              )}
-            </article>
+            {matchResults.map((result, index) => (
+              <ResultCard
+                key={`${result.date}-${result.opponent}`}
+                result={result}
+                label={index === 0 ? 'Last result' : 'Previous result'}
+              />
+            ))}
             <article className="match-card match-when">
               <img className="match-when-crest" src={crest} alt="" loading="lazy" />
               <p className="match-label">We play</p>

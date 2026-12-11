@@ -199,7 +199,7 @@ button { font: inherit; }
 }
 .player-name { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; background: rgb(0 0 0 / 0.55); padding: 1px 6px; white-space: nowrap; }
 .pitch-formation { position: absolute; right: 12px; bottom: 8px; font-family: var(--display); font-size: 1.6rem; opacity: 0.8; }
-.match-cards { display: grid; gap: 16px; grid-template-rows: auto auto 1fr; }
+.match-cards { display: flex; flex-direction: column; gap: 16px; }
 .match-card { background: var(--char-2); padding: 28px; border-left: 4px solid var(--char-3); }
 .match-next { border-left-color: var(--red); background: linear-gradient(135deg, var(--red-dark), var(--char-2) 70%); }
 .match-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); margin-bottom: 8px; }
@@ -217,7 +217,7 @@ button { font: inherit; }
 .badge.win { background: var(--red); }
 .badge.draw { background: var(--char-3); }
 .badge.loss { background: #555; }
-.match-when { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.match-when { position: relative; overflow: hidden; display: flex; flex: 1; flex-direction: column; justify-content: center; align-items: flex-start; }
 .match-when .button { margin-top: 24px; }
 .match-when-crest { position: absolute; right: -40px; bottom: -30px; width: 220px; opacity: 0.12; transform: rotate(-12deg); pointer-events: none; }
 .match-when > :not(img) { position: relative; }
