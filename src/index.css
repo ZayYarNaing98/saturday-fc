@@ -250,6 +250,16 @@ button { font: inherit; }
 .photo:hover img, .photo:focus-visible img { transform: scale(1.06); filter: none; }
 .photo:hover span, .photo:focus-visible span { transform: none; }
 .photo:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.photo-video { cursor: pointer; }
+.photo-video::after {
+  content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 54px; height: 54px; border: 2px solid #fff; border-radius: 50%;
+  background: rgb(10 10 12 / 0.72);
+}
+.photo-video::before {
+  content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-35%, -50%); z-index: 1;
+  border-block: 9px solid transparent; border-left: 15px solid #fff;
+}
 
 .lightbox {
   position: fixed; inset: 0; z-index: 100;
@@ -259,7 +269,7 @@ button { font: inherit; }
   animation: fade 0.2s;
 }
 .lightbox figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; }
-.lightbox img { max-width: 100%; max-height: calc(100svh - 180px); object-fit: contain; margin: 0 auto; }
+.lightbox img, .lightbox video { max-width: 100%; max-height: calc(100svh - 180px); object-fit: contain; margin: 0 auto; }
 .lightbox figcaption { color: #fff; display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; font-weight: 600; }
 .lightbox figcaption small { color: var(--grey); }
 .lightbox button { position: absolute; background: none; border: 0; color: #fff; cursor: pointer; line-height: 1; }

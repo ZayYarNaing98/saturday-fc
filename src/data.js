@@ -20,6 +20,10 @@ import squadGoldenHour from './assets/photos/squad-golden-hour.webp'
 import squadMintSky from './assets/photos/squad-mint-sky.webp'
 import pitchsideRest from './assets/photos/pitchside-rest.webp'
 import trainingStretch from './assets/photos/training-stretch.webp'
+import matchdaySquad from './assets/photos/matchday-squad.webp'
+import matchdaySquadAlt from './assets/photos/matchday-squad-alt.webp'
+import matchdayPitchsidePoster from './assets/photos/matchday-pitchside-poster.webp'
+import matchdayPitchside from './assets/videos/matchday-pitchside.mp4'
 
 export const club = {
   name: 'Saturday FC',
@@ -121,6 +125,9 @@ export const kitInfo = {
 }
 
 export const gallery = [
+  { src: matchdaySquad, caption: 'Saturday FC squad on matchday' },
+  { src: matchdaySquadAlt, caption: 'Another shot of the Saturday FC squad' },
+  { src: matchdayPitchside, poster: matchdayPitchsidePoster, caption: 'Pitchside on matchday' },
   { src: squadSunset, caption: 'The whole Saturday family' },
   { src: squadFloodlights, caption: 'Under the floodlights at dusk' },
   { src: action2, caption: 'Matchday on the dry pitch' },

@@ -4,6 +4,7 @@ import { gallery } from '../data.js'
 export default function Gallery() {
   const [active, setActive] = useState(null)
   const count = gallery.length
+  const current = gallery[active]
 
   const step = useCallback((dir) => setActive((i) => (i + dir + count) % count), [count])
 
@@ -11,6 +12,7 @@ export default function Gallery() {
     if (active === null) return
     const onKey = (e) => {
       if (e.key === 'Escape') setActive(null)
+      if (e.target instanceof HTMLVideoElement) return
       if (e.key === 'ArrowRight') step(1)
       if (e.key === 'ArrowLeft') step(-1)
     }
@@ -31,29 +33,33 @@ export default function Gallery() {
           {gallery.map((g, i) => (
             <button
               key={g.src}
-              className="photo"
+              className={g.poster ? 'photo photo-video' : 'photo'}
               onClick={() => setActive(i)}
-              aria-label={`Open photo: ${g.caption}`}
+              aria-label={`Open ${g.poster ? 'video' : 'photo'}: ${g.caption}`}
             >
-              <img src={g.src} alt={g.caption} loading="lazy" />
+              <img src={g.poster ?? g.src} alt={g.caption} loading="lazy" />
               <span>{g.caption}</span>
             </button>
           ))}
         </div>
       </div>
 
-      {active !== null && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={gallery[active].caption} onClick={() => setActive(null)}>
+      {current && (
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={current.caption} onClick={() => setActive(null)}>
           <button className="lightbox-close" aria-label="Close" onClick={() => setActive(null)}>×</button>
-          <button className="lightbox-nav prev" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1) }}>‹</button>
+          <button className="lightbox-nav prev" aria-label="Previous gallery item" onClick={(e) => { e.stopPropagation(); step(-1) }}>‹</button>
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={gallery[active].src} alt={gallery[active].caption} />
+            {current.poster ? (
+              <video key={current.src} src={current.src} poster={current.poster} controls playsInline preload="metadata" aria-label={current.caption} />
+            ) : (
+              <img src={current.src} alt={current.caption} />
+            )}
             <figcaption>
-              {gallery[active].caption}
+              {current.caption}
               <small>{active + 1} / {count}</small>
             </figcaption>
           </figure>
-          <button className="lightbox-nav next" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1) }}>›</button>
+          <button className="lightbox-nav next" aria-label="Next gallery item" onClick={(e) => { e.stopPropagation(); step(1) }}>›</button>
         </div>
       )}
     </section>
